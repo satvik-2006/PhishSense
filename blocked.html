@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blocked by PhishSense</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="blocked-shell">
+    <section class="blocked-panel" aria-labelledby="blocked-title">
+      <div class="blocked-graphic" aria-hidden="true">
+        <svg viewBox="0 0 420 320" role="img">
+          <defs>
+            <linearGradient id="shieldGradient" x1="112" y1="46" x2="294" y2="278" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#55a7ff"/>
+              <stop offset="0.52" stop-color="#3d7fff"/>
+              <stop offset="1" stop-color="#ff4d5d"/>
+            </linearGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020617" flood-opacity="0.36"/>
+            </filter>
+          </defs>
+
+          <path class="grid-line" d="M44 258H376"/>
+          <path class="grid-line" d="M72 222H348"/>
+          <path class="grid-line" d="M100 186H320"/>
+          <path class="grid-line" d="M128 150H292"/>
+          <path class="orb orb-one" d="M344 78a28 28 0 1 0 0.1 0"/>
+          <path class="orb orb-two" d="M70 116a18 18 0 1 0 0.1 0"/>
+
+          <g filter="url(#softShadow)">
+            <path class="shield" d="M210 34l124 48v76c0 73-48 119-124 142C134 277 86 231 86 158V82l124-48z"/>
+            <path class="shield-inner" d="M210 64l92 35v58c0 54-35 89-92 107-57-18-92-53-92-107V99l92-35z"/>
+            <path class="slash" d="M152 209L270 91"/>
+            <path class="slash slash-glow" d="M152 209L270 91"/>
+            <path class="lock-body" d="M167 143h86a14 14 0 0 1 14 14v54a14 14 0 0 1-14 14h-86a14 14 0 0 1-14-14v-54a14 14 0 0 1 14-14z"/>
+            <path class="lock-shackle" d="M181 143v-22c0-34 21-55 29-55s29 21 29 55v22"/>
+            <circle class="lock-key" cx="210" cy="180" r="9"/>
+            <path class="lock-key" d="M210 188v18"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="blocked-copy">
+        <p class="eyebrow">Navigation stopped</p>
+        <h1 id="blocked-title">Blocked by PhishSense</h1>
+        <p class="summary">
+          This domain is on your PhishSense blocklist, so the website was replaced before it could be used.
+        </p>
+
+        <dl class="details">
+          <div>
+            <dt>Blocked domain</dt>
+            <dd id="blocked-host">Unknown domain</dd>
+          </div>
+          <div>
+            <dt>Original page</dt>
+            <dd id="blocked-url">Unavailable</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <button id="btn-safe-tab" class="button primary">Open safe tab</button>
+          <button id="btn-go-back" class="button secondary">Go back</button>
+          <button id="btn-unblock" class="button quiet">Remove block</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="browser-polyfill.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

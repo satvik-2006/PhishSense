@@ -1,0 +1,254 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080b12;
+  --panel: #101521;
+  --panel-strong: #151b2b;
+  --line: #253049;
+  --text: #edf3ff;
+  --muted: #9aa8c7;
+  --subtle: #61708f;
+  --accent: #3d7fff;
+  --danger: #ff4d5d;
+  --danger-strong: #f44336;
+  --safe: #4caf50;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(61, 127, 255, 0.18), transparent 34rem),
+    linear-gradient(135deg, #080b12 0%, #0d1320 42%, #120c14 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.blocked-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.blocked-panel {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.88fr) minmax(320px, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+  background: rgba(16, 21, 33, 0.86);
+  border: 1px solid rgba(126, 149, 190, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+.blocked-graphic {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(61, 127, 255, 0.1), rgba(255, 77, 93, 0.08)),
+    rgba(8, 11, 18, 0.48);
+  border: 1px solid rgba(126, 149, 190, 0.14);
+  overflow: hidden;
+}
+
+.blocked-graphic svg {
+  width: min(100%, 430px);
+  height: auto;
+}
+
+.grid-line {
+  fill: none;
+  stroke: rgba(154, 168, 199, 0.2);
+  stroke-width: 1;
+}
+
+.orb {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.orb-one {
+  stroke: rgba(61, 127, 255, 0.36);
+}
+
+.orb-two {
+  stroke: rgba(255, 77, 93, 0.34);
+}
+
+.shield {
+  fill: url("#shieldGradient");
+}
+
+.shield-inner {
+  fill: rgba(8, 11, 18, 0.78);
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 2;
+}
+
+.slash,
+.slash-glow {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.slash-glow {
+  stroke: rgba(255, 77, 93, 0.3);
+  stroke-width: 28;
+}
+
+.lock-body {
+  fill: rgba(237, 243, 255, 0.94);
+}
+
+.lock-shackle {
+  fill: none;
+  stroke: rgba(237, 243, 255, 0.94);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.lock-key {
+  fill: none;
+  stroke: #111827;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.blocked-copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 5vw, 4.35rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.summary {
+  max-width: 54ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0;
+}
+
+.details div {
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(8, 11, 18, 0.44);
+  border: 1px solid rgba(126, 149, 190, 0.14);
+  border-radius: 8px;
+}
+
+dt {
+  margin: 0 0 5px;
+  color: var(--subtle);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  color: var(--text);
+  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(61, 127, 255, 0.45);
+  outline-offset: 2px;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button.secondary {
+  background: rgba(237, 243, 255, 0.08);
+  border-color: rgba(237, 243, 255, 0.18);
+  color: var(--text);
+}
+
+.button.quiet {
+  background: rgba(255, 77, 93, 0.1);
+  border-color: rgba(255, 77, 93, 0.22);
+  color: #ff9aa4;
+}
+
+@media (max-width: 760px) {
+  .blocked-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .blocked-graphic {
+    min-height: 250px;
+  }
+
+  h1 {
+    max-width: 13ch;
+  }
+
+  .actions {
+    display: grid;
+  }
+}

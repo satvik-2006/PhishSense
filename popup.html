@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header class="ps-header">
+      <div class="ps-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>PhishSense</span>
+      </div>
+      <nav class="ps-tabs">
+        <button class="ps-tab active" data-tab="scan">Scan</button>
+        <button class="ps-tab" data-tab="history">History</button>
+        <button class="ps-tab" data-tab="lists">Lists</button>
+        <button class="ps-tab" data-tab="settings">⚙</button>
+      </nav>
+    </header>
+
+    <!-- ── TAB: SCAN ───────────────────────────────────────────────── -->
+    <div id="tab-scan" class="ps-panel active">
+
+      <div id="state-loading" class="ps-state">
+        <div class="ps-loader-ring"></div>
+        <p>Analyzing page...</p>
+      </div>
+
+      <div id="state-result" class="ps-state hidden">
+        <!-- Score gauge -->
+        <div class="ps-gauge-wrapper">
+          <svg class="ps-gauge" viewBox="0 0 120 70" width="180" height="105">
+            <path class="ps-gauge-track" d="M10,70 A60,60 0 0,1 110,70" fill="none" stroke-width="10" stroke-linecap="round"/>
+            <path class="ps-gauge-fill" id="gauge-fill" d="M10,70 A60,60 0 0,1 110,70" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
+          </svg>
+          <div class="ps-score-display">
+            <span id="score-number">0</span>
+            <small>/100</small>
+          </div>
+        </div>
+
+        <div id="risk-badge" class="ps-risk-badge">SAFE</div>
+        <p id="verdict-text" class="ps-verdict"></p>
+
+        <!-- URL display -->
+        <div id="url-display" class="ps-url-box"></div>
+
+        <!-- Signal breakdown -->
+        <div class="ps-section-title">Risk Signals</div>
+        <div id="signals-list" class="ps-signals"></div>
+
+        <!-- Score breakdown bars -->
+        <div class="ps-section-title">Breakdown</div>
+        <div class="ps-breakdown" id="breakdown-bars"></div>
+
+        <!-- Reputation row -->
+        <div id="reputation-row" class="ps-rep-row hidden">
+          <span class="ps-rep-label">🌐 Reputation check</span>
+          <span id="rep-status" class="ps-rep-status">—</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="ps-actions">
+          <button id="btn-blocklist" class="ps-btn ps-btn-danger">Block Domain</button>
+          <button id="btn-safelist" class="ps-btn ps-btn-success">Trust Domain</button>
+        </div>
+      </div>
+
+      <div id="state-safe" class="ps-state hidden">
+        <div class="ps-safe-icon">✓</div>
+        <p class="ps-safe-text">Site looks safe</p>
+        <p class="ps-safe-sub" id="safe-host"></p>
+      </div>
+
+      <div id="state-blocklisted" class="ps-state hidden">
+        <div class="ps-blocked-icon">🚫</div>
+        <p class="ps-blocked-text">BLOCKED DOMAIN</p>
+        <p id="blocked-host" class="ps-blocked-sub"></p>
+        <button id="btn-unblock" class="ps-btn ps-btn-outline">Remove from blocklist</button>
+      </div>
+
+      <div id="state-error" class="ps-state hidden">
+        <p class="ps-error-text">Could not analyze this page.</p>
+      </div>
+
+    </div>
+
+    <!-- ── TAB: HISTORY ─────────────────────────────────────────────── -->
+    <div id="tab-history" class="ps-panel hidden">
+      <div class="ps-history-header">
+        <span>Recent Scans</span>
+        <button id="btn-clear-history" class="ps-btn-ghost">Clear</button>
+      </div>
+      <div id="history-list" class="ps-history-list">
+        <p class="ps-empty">No scan history yet.</p>
+      </div>
+    </div>
+
+    <!-- ── TAB: LISTS ───────────────────────────────────────────────── -->
+    <div id="tab-lists" class="ps-panel hidden">
+      <div class="ps-lists-section">
+        <div class="ps-list-header">
+          <span class="ps-list-title">🚫 Blocklist</span>
+          <button class="ps-btn-ghost" id="btn-add-block">+ Add</button>
+        </div>
+        <div id="blocklist-items" class="ps-list-items">
+          <p class="ps-empty">No blocked domains.</p>
+        </div>
+      </div>
+      <div class="ps-lists-section">
+        <div class="ps-list-header">
+          <span class="ps-list-title">✅ Safelist</span>
+          <button class="ps-btn-ghost" id="btn-add-safe">+ Add</button>
+        </div>
+        <div id="safelist-items" class="ps-list-items">
+          <p class="ps-empty">No trusted domains.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: SETTINGS ────────────────────────────────────────────── -->
+    <div id="tab-settings" class="ps-panel hidden">
+      <div class="ps-settings-group">
+        <div class="ps-setting-label">Notifications</div>
+        <label class="ps-toggle">
+          <input type="checkbox" id="toggle-notifications" checked>
+          <span class="ps-toggle-track"></span>
+        </label>
+      </div>
+      <div class="ps-settings-group">
+        <div class="ps-setting-label">Hover Link Previews</div>
+        <label class="ps-toggle">
+          <input type="checkbox" id="toggle-hover" checked>
+          <span class="ps-toggle-track"></span>
+        </label>
+      </div>
+      <div class="ps-settings-group">
+        <div class="ps-setting-label">Form Protection</div>
+        <label class="ps-toggle">
+          <input type="checkbox" id="toggle-forms" checked>
+          <span class="ps-toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="ps-divider"></div>
+      <div class="ps-section-title">API Keys (Optional)</div>
+      <p class="ps-api-desc">Add free API keys for enhanced reputation checks</p>
+
+      <label class="ps-input-label">VirusTotal API Key</label>
+      <input type="text" id="vt-key" class="ps-input" placeholder="Enter VirusTotal API key...">
+
+      <label class="ps-input-label">URLhaus API Key</label>
+      <input type="text" id="uh-key" class="ps-input" placeholder="Enter URLhaus API key...">
+
+      <button id="btn-save-keys" class="ps-btn ps-btn-primary" style="margin-top:10px;width:100%">Save Keys</button>
+
+      <div class="ps-divider"></div>
+      <div class="ps-version">PhishSense v1.0.0 · by Satvik Das</div>
+    </div>
+
+  </div>
+
+  <script src="browser-polyfill.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

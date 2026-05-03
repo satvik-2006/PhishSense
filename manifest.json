@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "PhishSense",
+  "version": "1.0.0",
+  "description": "Intelligent real-time phishing detection — URL scoring, form protection, link previews & history scanning.",
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "history",
+    "tabs",
+    "scripting",
+    "alarms",
+    "notifications",
+    "webRequest",
+    "webRequestBlocking"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "scripts": ["background-firefox.js"]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["browser-polyfill.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "PhishSense"
+  },
+
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": true
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css",
+        "blocked.js",
+        "browser-polyfill.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phishsense@example.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}
